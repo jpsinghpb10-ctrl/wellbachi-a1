@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | WellBuilt Salvage</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #dc3545;
+            --secondary: #212529;
+            --accent: #fd7e14;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand span {
+            color: var(--primary);
+        }
+        
+        .cart-badge {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: white;
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+        
+        .contact-header {
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), 
+                        url('https://images.unsplash.com/photo-1492144434756-9c1a8f81fca5?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0 60px;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            height: 100%;
+            transition: transform 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .map-container {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            height: 400px;
+            background: #e9ecef;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .payment-icons i {
+            font-size: 1.8rem;
+            margin-right: 10px;
+            color: #adb5bd;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            margin-right: 15px;
+            transition: color 0.2s;
+        }
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+        
+        .business-hours {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(220, 53, 69, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-header {
+                padding: 60px 0 40px;
+            }
+            .contact-card {
+                padding: 20px;
+            }
+        }
+        
+        .success-message {
+            display: none;
+            padding: 20px;
+            background: #d1e7dd;
+            border-radius: 8px;
+            color: #0f5132;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-tools"></i> WellBuilt<span>Salvage</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Cart -->
+                <div class="position-relative me-4">
+                    <a href="cart.html" class="text-white text-decoration-none">
+                        <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="d-none d-lg-flex">
+                    <a class="nav-link text-white mx-2" href="index.html">Home</a>
+                    <a class="nav-link text-white mx-2" href="catalog.html">Parts Catalog</a>
+                    <a class="nav-link text-white mx-2" href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Header -->
+    <section class="contact-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-3">Contact Us</h1>
+                    <p class="lead mb-4">Get in touch with our team for parts inquiries, quotes, or any questions about our services.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="badge bg-primary px-3 py-2"><i class="bi bi-telephone me-1"></i> No Phone - Email Only</span>
+                        <span class="badge bg-success px-3 py-2"><i class="bi bi-clock me-1"></i> Mon-Fri 8am-6pm</span>
+                        <span class="badge bg-warning px-3 py-2"><i class="bi bi-geo-alt me-1"></i> Wyoming, MI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="contact-card text-center">
+                        <div class="contact-icon mx-auto">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Our Location</h4>
+                        <p class="mb-0">
+                            <strong>WellBuilt Salvage</strong><br>
+                            2525 Chicago Dr SW<br>
+                            Wyoming, MI 49519<br>
+                            United States
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card text-center">
+                        <div class="contact-icon mx-auto">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Email Us</h4>
+                        <p class="mb-0">
+                            <strong>Sales Inquiries:</strong><br>
+                            <a href="mailto:sales@wellbuiltmfg.com">sales@wellbuiltmfg.com</a><br><br>
+                            <strong>Management:</strong><br>
+                            <a href="mailto:mschmitt@wellbuiltmfg.com">mschmitt@wellbuiltmfg.com</a>
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card text-center">
+                        <div class="contact-icon mx-auto">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Business Hours</h4>
+                        <p class="mb-0">
+                            <strong>Monday - Friday:</strong> 8:00 AM - 6:00 PM<br>
+                            <strong>Saturday:</strong> 9:00 AM - 2:00 PM<br>
+                            <strong>Sunday:</strong> Closed<br><br>
+                            <em>Email responses within 24 hours</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Contact Form -->
+                <div class="col-lg-7 mb-4">
+                    <div class="contact-card">
+                        <h3 class="fw-bold mb-4">Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="contactName" class="form-label">Your Name *</label>
+                                    <input type="text" class="form-control" id="contactName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="contactEmail" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="contactEmail" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactPhone" class="form-label">Phone Number (Optional)</label>
+                                    <input type="tel" class="form-control" id="contactPhone">
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactSubject" class="form-label">Subject *</label>
+                                    <select class="form-select" id="contactSubject" required>
+                                        <option value="">Select a Subject</option>
+                                        <option value="parts-inquiry">Parts Inquiry</option>
+                                        <option value="quote-request">Quote Request</option>
+                                        <option value="order-status">Order Status</option>
+                                        <option value="technical-support">Technical Support</option>
+                                        <option value="general-question">General Question</option>
+                                        <option value="business-inquiry">Business/Partnership</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="contactMessage" class="form-label">Message *</label>
+                                    <textarea class="form-control" id="contactMessage" rows="5" required placeholder="Please provide details about the parts you need, vehicle information, or your question..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="contactNewsletter">
+                                <label class="form-check-label" for="contactNewsletter">
+                                    Subscribe to our newsletter for parts specials and updates
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary-custom px-5">
+                                <i class="bi bi-send"></i> Send Message
+                            </button>
+                        </form>
+                        
+                        <div id="contactSuccess" class="success-message">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            <strong>Thank you for your message!</strong> We'll respond within 24 hours.
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map & Additional Info -->
+                <div class="col-lg-5">
+                    <!-- Map -->
+                    <div class="map-container mb-4">
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center bg-light">
+                            <div class="text-center p-4">
+                                <i class="bi bi-map display-1 text-muted mb-3"></i>
+                                <h4>WellBuilt Salvage</h4>
+                                <p class="text-muted mb-2">2525 Chicago Dr SW</p>
+                                <p class="text-muted mb-0">Wyoming, MI 49519</p>
+                                <a href="https://maps.google.com/?q=2525+Chicago+Dr+SW+Wyoming+MI+49519" 
+                                   target="_blank" 
+                                   class="btn btn-outline-primary mt-3">
+                                    <i class="bi bi-geo-alt"></i> Open in Google Maps
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Additional Contact Info -->
+                    <div class="business-hours">
+                        <h5 class="fw-bold mb-3">Quick Information</h5>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-truck"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Parts Pickup</h6>
+                                <p class="text-muted mb-0">Local pickup available during business hours. Bring your order confirmation and ID.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Parts Warranty</h6>
+                                <p class="text-muted mb-0">All parts come with a 90-day warranty. Contact us for warranty claims.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-credit-card"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Payment Methods</h6>
+                                <p class="text-muted mb-0">We accept credit cards, PayPal, and cash for pickup orders.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item mb-0">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-clock-history"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-1">Response Time</h6>
+                                <p class="text-muted mb-0">Email responses typically within 4-24 hours during business days.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Frequently Asked Questions</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    How do I find a specific part?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Use our <a href="catalog.html">Parts Catalog</a> to search by vehicle make, model, year, or part category. You can also use the search function on the homepage.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    What is your return policy?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    All parts come with a 90-day warranty. If a part is defective or incorrect, contact us within 30 days for a return or exchange. Parts must be in original condition.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Do you offer shipping?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes, we offer shipping nationwide. Shipping costs are calculated at checkout. Local pickup is free and available at our Wyoming, MI location.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="accordion" id="faqAccordion2">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    How do I know if a part will fit my vehicle?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion2">
+                                <div class="accordion-body">
+                                    Each part listing includes compatible vehicle information. For specific fitment questions, email us with your vehicle's VIN or details.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                    Can I sell my used parts to you?
+                                </button>
+                            </h2>
+                            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
+                                <div class="accordion-body">
+                                    Yes, we purchase quality used auto parts. Email <a href="mailto:sales@wellbuiltmfg.com">sales@wellbuiltmfg.com</a> with details about what you have available.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                                    What forms of payment do you accept?
+                                </button>
+                            </h2>
+                            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion2">
+                                <div class="accordion-body">
+                                    We accept all major credit cards (Visa, Mastercard, American Express, Discover), PayPal for online orders, and cash for pickup orders.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-tools"></i> WellBuilt<span style="color: #dc3545;">Salvage</span>
+                    </h4>
+                    <p class="mb-3">Quality used auto parts and salvage solutions since 1998.</p>
+                    <div class="mb-3">
+                        <i class="bi bi-geo-alt me-2"></i> 2525 Chicago Dr SW, Wyoming, MI 49519<br>
+                        <i class="bi bi-envelope me-2"></i> sales@wellbuiltmfg.com<br>
+                        <i class="bi bi-envelope me-2"></i> mschmitt@wellbuiltmfg.com
+                    </div>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Monday - Friday: 8:00 AM - 6:00 PM</li>
+                        <li class="mb-2">Saturday: 9:00 AM - 2:00 PM</li>
+                        <li class="mb-2">Sunday: Closed</li>
+                    </ul>
+                    <div class="mt-4">
+                        <h6>Secure Payment Methods</h6>
+                        <div class="payment-icons mt-2">
+                            <i class="bi bi-credit-card-2-front" title="Credit Cards"></i>
+                            <i class="bi bi-paypal" title="PayPal"></i>
+                            <i class="bi bi-shield-check" title="Secure Checkout"></i>
+                            <i class="bi bi-cash-coin" title="Cash"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="catalog.html">Parts Catalog</a></li>
+                        <li class="mb-2"><a href="cart.html">Shopping Cart</a></li>
+                        <li class="mb-2"><a href="checkout.html">Checkout</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="#">Warranty Information</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="text-white-50">
+            <div class="text-center text-white-50 small">
+                © 2024 WellBuilt Salvage. All rights reserved. | Wyoming, MI
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Embedded JavaScript -->
+    <script>
+        // Cart data
+        const CART_KEY = 'wellbuilt_cart';
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            
+            // Contact form submission
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitContactForm();
+            });
+        });
+
+        function getCart() {
+            const cartJson = localStorage.getItem(CART_KEY);
+            return cartJson ? JSON.parse(cartJson) : [];
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        function submitContactForm() {
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value.trim();
+            
+            // Basic validation
+            if (!name || !email || !subject || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            
+            // In a real application, this would send to a server
+            // For demo, just show success message
+            
+            // Create mailto link (fallback for demo)
+            const subjectText = document.querySelector(`#contactSubject option[value="${subject}"]`).textContent;
+            const mailtoLink = `mailto:sales@wellbuiltmfg.com?subject=${encodeURIComponent(subjectText)} - From ${name}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+            
+            // Show success message
+            const successMsg = document.getElementById('contactSuccess');
+            successMsg.style.display = 'block';
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            // Scroll to success message
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            
+            // In a real implementation, you would send the form data to a server
+            // For demo purposes, we'll just log it
+            console.log('Contact form submitted:', { name, email, subject, message });
+            
+            // Optional: Auto-hide success message after 10 seconds
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 10000);
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    </script>
+</body>
+</html>

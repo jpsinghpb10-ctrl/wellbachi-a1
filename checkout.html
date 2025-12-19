@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | WellBuilt Salvage</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #dc3545;
+            --secondary: #212529;
+            --accent: #fd7e14;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand span {
+            color: var(--primary);
+        }
+        
+        .cart-badge {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: white;
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+        
+        .checkout-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .checkout-header {
+            background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85));
+            color: white;
+        }
+        
+        .payment-icons i {
+            font-size: 1.8rem;
+            margin-right: 10px;
+            color: #adb5bd;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            margin-right: 15px;
+            transition: color 0.2s;
+        }
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e9ecef;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+            border: 3px solid white;
+        }
+        
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background: #198754;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .order-summary {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            background: #198754;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .payment-method-card {
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .payment-method-card:hover {
+            border-color: var(--primary);
+            background-color: rgba(220, 53, 69, 0.05);
+        }
+        
+        .payment-method-card.selected {
+            border-color: var(--primary);
+            background-color: rgba(220, 53, 69, 0.1);
+        }
+        
+        .payment-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .checkout-progress {
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: var(--primary);
+            height: 100%;
+        }
+        
+        .checkout-step {
+            display: none;
+        }
+        
+        .checkout-step.active {
+            display: block;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #e9ecef;
+        }
+        
+        @media (max-width: 768px) {
+            .checkout-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-tools"></i> WellBuilt<span>Salvage</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Cart -->
+                <div class="position-relative me-4">
+                    <a href="cart.html" class="text-white text-decoration-none">
+                        <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="d-none d-lg-flex">
+                    <a class="nav-link text-white mx-2" href="index.html">Home</a>
+                    <a class="nav-link text-white mx-2" href="catalog.html">Parts Catalog</a>
+                    <a class="nav-link text-white mx-2" href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Checkout Header -->
+    <section class="py-4 checkout-header">
+        <div class="container">
+            <h1 class="h3 fw-bold mb-0">Checkout</h1>
+        </div>
+    </section>
+
+    <!-- Progress Steps -->
+    <section class="py-3 bg-white border-bottom">
+        <div class="container">
+            <div class="step-indicator">
+                <div class="step active" id="step1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Cart Review</div>
+                </div>
+                <div class="step" id="step2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Information</div>
+                </div>
+                <div class="step" id="step3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Payment</div>
+                </div>
+                <div class="step" id="step4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Confirmation</div>
+                </div>
+            </div>
+            <div class="checkout-progress">
+                <div class="progress-bar" id="progressBar" style="width: 25%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Main Checkout Area -->
+                <div class="col-lg-8">
+                    <!-- Step 1: Cart Review -->
+                    <div id="step1Content" class="checkout-step active">
+                        <div class="checkout-card">
+                            <h4 class="fw-bold mb-4"><i class="bi bi-cart-check me-2"></i> Review Your Cart</h4>
+                            
+                            <div id="checkoutCartItems">
+                                <!-- Cart items loaded by JavaScript -->
+                            </div>
+                            
+                            <div id="emptyCartMessage" class="text-center py-5" style="display: none;">
+                                <i class="bi bi-cart-x display-1 text-muted mb-4"></i>
+                                <h4 class="mb-3">Your cart is empty</h4>
+                                <p class="text-muted mb-4">Please add items to your cart before checking out.</p>
+                                <a href="catalog.html" class="btn btn-primary-custom">
+                                    <i class="bi bi-bag-plus"></i> Browse Parts
+                                </a>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <a href="catalog.html" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Continue Shopping
+                                </a>
+                                <button id="nextToInfo" class="btn btn-primary-custom" onclick="goToStep(2)">
+                                    Continue to Information <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Information -->
+                    <div id="step2Content" class="checkout-step">
+                        <div class="checkout-card">
+                            <h4 class="fw-bold mb-4"><i class="bi bi-person-circle me-2"></i> Customer Information</h4>
+                            
+                            <form id="infoForm">
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label for="firstName" class="form-label">First Name *</label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="lastName" class="form-label">Last Name *</label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="email" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="phone" class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                </div>
+                                
+                                <h5 class="fw-bold mb-4"><i class="bi bi-truck me-2"></i> Delivery Method</h5>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-12">
+                                        <div class="form-check mb-3">
+                                            <input class="form-check-input" type="radio" name="delivery" id="pickup" checked>
+                                            <label class="form-check-label" for="pickup">
+                                                <strong>Local Pickup</strong><br>
+                                                <small class="text-muted">Pick up your order at our location: 2525 Chicago Dr SW, Wyoming, MI 49519. No shipping charges.</small>
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="delivery" id="shipping">
+                                            <label class="form-check-label" for="shipping">
+                                                <strong>Shipping</strong><br>
+                                                <small class="text-muted">Standard shipping (5-7 business days). Shipping address required.</small>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Shipping Address -->
+                                <div id="shippingAddressSection" style="display: none;">
+                                    <h5 class="fw-bold mb-4"><i class="bi bi-house-door me-2"></i> Shipping Address</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-12">
+                                            <label for="address" class="form-label">Street Address *</label>
+                                            <input type="text" class="form-control" id="address">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="city" class="form-label">City *</label>
+                                            <input type="text" class="form-control" id="city">
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="state" class="form-label">State *</label>
+                                            <select class="form-select" id="state">
+                                                <option value="">Select State</option>
+                                                <option value="MI">Michigan</option>
+                                                <option value="OH">Ohio</option>
+                                                <option value="IL">Illinois</option>
+                                                <option value="IN">Indiana</option>
+                                                <option value="WI">Wisconsin</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <label for="zip" class="form-label">ZIP *</label>
+                                            <input type="text" class="form-control" id="zip">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="goToStep(1)">
+                                        <i class="bi bi-arrow-left"></i> Back to Cart
+                                    </button>
+                                    <button type="button" class="btn btn-primary-custom" onclick="validateInfo()">
+                                        Continue to Payment <i class="bi bi-arrow-right"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Payment -->
+                    <div id="step3Content" class="checkout-step">
+                        <div class="checkout-card">
+                            <h4 class="fw-bold mb-4"><i class="bi bi-credit-card me-2"></i> Payment Method</h4>
+                            
+                            <!-- Payment Methods -->
+                            <div class="mb-4">
+                                <div class="payment-method-card selected" data-method="credit">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-credit-card-2-front payment-icon"></i>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Credit/Debit Card</h6>
+                                            <small class="text-muted">Pay with Visa, Mastercard, American Express, or Discover</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method-card" data-method="paypal">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-paypal payment-icon"></i>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">PayPal</h6>
+                                            <small class="text-muted">Pay securely with your PayPal account</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="payment-method-card" data-method="cash">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-cash-coin payment-icon"></i>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Cash on Pickup</h6>
+                                            <small class="text-muted">Pay with cash when you pick up your order</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Credit Card Form -->
+                            <form id="paymentForm">
+                                <div id="creditCardForm">
+                                    <h5 class="fw-bold mb-3">Card Details</h5>
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-12">
+                                            <label for="cardNumber" class="form-label">Card Number *</label>
+                                            <input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="cardExpiry" class="form-label">Expiration Date *</label>
+                                            <input type="text" class="form-control" id="cardExpiry" placeholder="MM/YY" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="cardCVC" class="form-label">CVC *</label>
+                                            <input type="text" class="form-control" id="cardCVC" placeholder="123" required>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="cardName" class="form-label">Name on Card *</label>
+                                            <input type="text" class="form-control" id="cardName" placeholder="John Smith" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Payment Method Messages -->
+                                <div id="paypalMessage" style="display: none;">
+                                    <div class="alert alert-info">
+                                        <i class="bi bi-paypal me-2"></i>
+                                        <strong>You'll be redirected to PayPal</strong><br>
+                                        After clicking "Complete Order", you'll be redirected to PayPal to complete your payment securely.
+                                    </div>
+                                </div>
+                                
+                                <div id="cashMessage" style="display: none;">
+                                    <div class="alert alert-warning">
+                                        <i class="bi bi-cash-coin me-2"></i>
+                                        <strong>Cash Payment Instructions</strong><br>
+                                        Please bring exact cash when picking up your order at:<br>
+                                        <strong>2525 Chicago Dr SW, Wyoming, MI 49519</strong>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert alert-info">
+                                    <i class="bi bi-shield-check me-2"></i>
+                                    <strong>Secure Payment</strong> - All transactions are encrypted and secure.
+                                </div>
+                                
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-outline-secondary" onclick="goToStep(2)">
+                                        <i class="bi bi-arrow-left"></i> Back to Information
+                                    </button>
+                                    <button type="button" class="btn btn-primary-custom" onclick="validatePayment()">
+                                        <i class="bi bi-lock"></i> Complete Order
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Confirmation -->
+                    <div id="step4Content" class="checkout-step">
+                        <div class="checkout-card">
+                            <div class="text-center py-5">
+                                <div class="success-checkmark">
+                                    <i class="bi bi-check-lg text-white" style="font-size: 2.5rem;"></i>
+                                </div>
+                                <h2 class="fw-bold mb-3">Order Confirmed!</h2>
+                                <p class="text-muted mb-4">
+                                    Thank you for your order.
+                                </p>
+                                
+                                <div class="alert alert-success mb-4">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-envelope-check fs-4 me-3"></i>
+                                        <div class="text-start">
+                                            <strong>Confirmation Email Sent</strong><br>
+                                            <small>A detailed order confirmation has been sent to your email address.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row justify-content-center mt-4">
+                                    <div class="col-md-8">
+                                        <div class="card border-0 bg-light">
+                                            <div class="card-body text-start">
+                                                <h5 class="card-title fw-bold mb-3">Order Details</h5>
+                                                <div class="mb-3">
+                                                    <strong>Order Number:</strong><br>
+                                                    <span class="text-primary fw-bold" id="confOrderNumber">WB-984256</span>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <strong>Order Date:</strong><br>
+                                                    <span id="confOrderDate">December 15, 2024 at 2:30 PM</span>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <strong>Payment Method:</strong><br>
+                                                    <span id="confPaymentMethod">Credit Card</span>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <strong>Total Amount:</strong><br>
+                                                    <span class="fs-5 fw-bold text-success" id="confTotalAmount">$0.00</span>
+                                                </div>
+                                                <div class="mb-0">
+                                                    <strong>Pickup Location:</strong><br>
+                                                    <span>2525 Chicago Dr SW, Wyoming, MI 49519</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="alert alert-light border mt-4">
+                                    <div class="d-flex align-items-center">
+                                        <i class="bi bi-clock-history fs-4 me-3"></i>
+                                        <div class="text-start">
+                                            <strong>Order Processing Time</strong><br>
+                                            <small>Your order will be ready for pickup in 1-2 business days. We'll notify you when it's ready.</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-5">
+                                    <p class="mb-4">
+                                        Need to make changes to your order?<br>
+                                        Contact us at <strong>sales@wellbuiltmfg.com</strong> or call during business hours.
+                                    </p>
+                                    
+                                    <div class="d-flex justify-content-center gap-3">
+                                        <a href="index.html" class="btn btn-primary-custom">
+                                            <i class="bi bi-house"></i> Return Home
+                                        </a>
+                                        <a href="catalog.html" class="btn btn-outline-secondary">
+                                            <i class="bi bi-bag-plus"></i> Continue Shopping
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Order Summary Sidebar -->
+                <div class="col-lg-4">
+                    <div class="order-summary">
+                        <h5 class="fw-bold mb-4">Order Summary</h5>
+                        
+                        <div id="summaryItems">
+                            <!-- Summary items loaded by JavaScript -->
+                        </div>
+                        
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal</span>
+                                <strong id="summarySubtotal">$0.00</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Shipping</span>
+                                <strong id="summaryShipping">$0.00</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>Tax (6%)</span>
+                                <strong id="summaryTax">$0.00</strong>
+                            </div>
+                            <div class="d-flex justify-content-between fw-bold fs-5 border-top pt-3">
+                                <span>Total</span>
+                                <strong id="summaryTotal">$0.00</strong>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h6 class="mb-3">Secure Payment Methods</h6>
+                            <div class="payment-icons d-flex justify-content-center flex-wrap">
+                                <i class="bi bi-credit-card-2-front" title="Visa/Mastercard"></i>
+                                <i class="bi bi-credit-card" title="American Express"></i>
+                                <i class="bi bi-credit-card-fill" title="Discover"></i>
+                                <i class="bi bi-paypal" title="PayPal"></i>
+                                <i class="bi bi-cash-coin" title="Cash"></i>
+                            </div>
+                            <small class="text-muted mt-2 d-block text-center">SSL Encrypted • PCI Compliant</small>
+                        </div>
+                        
+                        <div class="alert alert-success mt-4">
+                            <i class="bi bi-truck me-2"></i>
+                            <small><strong>Free Local Pickup</strong> - No shipping charges when you pick up</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-tools"></i> WellBuilt<span style="color: #dc3545;">Salvage</span>
+                    </h4>
+                    <p class="mb-3">Quality used auto parts and salvage solutions since 1998.</p>
+                    <div class="mb-3">
+                        <i class="bi bi-geo-alt me-2"></i> 2525 Chicago Dr SW, Wyoming, MI 49519<br>
+                        <i class="bi bi-envelope me-2"></i> sales@wellbuiltmfg.com<br>
+                        <i class="bi bi-envelope me-2"></i> mschmitt@wellbuiltmfg.com
+                    </div>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Monday - Friday: 8:00 AM - 6:00 PM</li>
+                        <li class="mb-2">Saturday: 9:00 AM - 2:00 PM</li>
+                        <li class="mb-2">Sunday: Closed</li>
+                    </ul>
+                    <div class="mt-4">
+                        <h6>Need Help?</h6>
+                        <p class="small text-white-50">Email sales@wellbuiltmfg.com for order support</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="catalog.html">Parts Catalog</a></li>
+                        <li class="mb-2"><a href="cart.html">Shopping Cart</a></li>
+                        <li class="mb-2"><a href="checkout.html">Checkout</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="#">Order Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="text-white-50">
+            <div class="text-center text-white-50 small">
+                © 2024 WellBuilt Salvage. All rights reserved. | Wyoming, MI
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Embedded JavaScript -->
+    <script>
+        // Cart data
+        const CART_KEY = 'wellbuilt_cart';
+        let currentStep = 1;
+        let selectedPaymentMethod = 'credit';
+        let orderData = {};
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            loadCartItems();
+            loadOrderSummary();
+            setupPaymentMethods();
+            setupDeliveryToggle();
+            setupInputFormatting();
+            
+            // Set current date for confirmation
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('confOrderDate').textContent = now.toLocaleDateString('en-US', options);
+            
+            // Generate random order number
+            document.getElementById('confOrderNumber').textContent = 'WB-' + Math.floor(100000 + Math.random() * 900000);
+        });
+
+        function getCart() {
+            const cartJson = localStorage.getItem(CART_KEY);
+            return cartJson ? JSON.parse(cartJson) : [];
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        function loadCartItems() {
+            const cart = getCart();
+            const container = document.getElementById('checkoutCartItems');
+            const emptyMessage = document.getElementById('emptyCartMessage');
+            const nextButton = document.getElementById('nextToInfo');
+            
+            if (cart.length === 0) {
+                container.style.display = 'none';
+                emptyMessage.style.display = 'block';
+                nextButton.disabled = true;
+                return;
+            }
+            
+            container.style.display = 'block';
+            emptyMessage.style.display = 'none';
+            nextButton.disabled = false;
+            
+            let html = '';
+            cart.forEach(item => {
+                html += `
+                    <div class="cart-item d-flex border-bottom pb-3 mb-3">
+                        <div class="flex-shrink-0 me-3">
+                            <div class="cart-item-image d-flex align-items-center justify-content-center">
+                                ${item.image ? 
+                                    `<img src="${item.image}" alt="${item.name}" class="img-fluid rounded">` :
+                                    `<i class="bi bi-image text-muted" style="font-size: 1.5rem;"></i>`
+                                }
+                            </div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold mb-1">${item.name}</h6>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-muted">Qty: ${item.quantity}</span>
+                                    <span class="mx-2">•</span>
+                                    <span class="text-muted">$${item.price.toLocaleString('en-US', {minimumFractionDigits: 2})} each</span>
+                                </div>
+                                <strong>$${(item.price * item.quantity).toLocaleString('en-US', {minimumFractionDigits: 2})}</strong>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function loadOrderSummary() {
+            const cart = getCart();
+            const container = document.getElementById('summaryItems');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-muted">No items in cart</p>';
+                updateSummaryTotals(0, 0, 0);
+                return;
+            }
+            
+            let html = '';
+            cart.forEach(item => {
+                html += `
+                    <div class="order-item">
+                        <div>
+                            <strong>${item.name}</strong><br>
+                            <small class="text-muted">Qty: ${item.quantity}</small>
+                        </div>
+                        <div class="text-end">
+                            <strong>$${(item.price * item.quantity).toFixed(2)}</strong>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Calculate totals
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.06;
+            const shipping = document.getElementById('shipping')?.checked ? (subtotal > 1000 ? 0 : 120) : 0;
+            
+            updateSummaryTotals(subtotal, shipping, tax);
+            
+            // Update confirmation total
+            document.getElementById('confTotalAmount').textContent = '$' + (subtotal + shipping + tax).toFixed(2);
+        }
+
+        function updateSummaryTotals(subtotal, shipping, tax) {
+            const total = subtotal + shipping + tax;
+            
+            document.getElementById('summarySubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('summaryShipping').textContent = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+            document.getElementById('summaryTax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('summaryTotal').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function setupPaymentMethods() {
+            document.querySelectorAll('.payment-method-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.payment-method-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    this.classList.add('selected');
+                    selectedPaymentMethod = this.dataset.method;
+                    
+                    // Show/hide forms
+                    document.getElementById('creditCardForm').style.display = 
+                        selectedPaymentMethod === 'credit' ? 'block' : 'none';
+                    document.getElementById('paypalMessage').style.display = 
+                        selectedPaymentMethod === 'paypal' ? 'block' : 'none';
+                    document.getElementById('cashMessage').style.display = 
+                        selectedPaymentMethod === 'cash' ? 'block' : 'none';
+                    
+                    // Update confirmation
+                    const methodNames = {
+                        'credit': 'Credit Card',
+                        'paypal': 'PayPal',
+                        'cash': 'Cash on Pickup'
+                    };
+                    document.getElementById('confPaymentMethod').textContent = methodNames[selectedPaymentMethod];
+                });
+            });
+        }
+
+        function setupDeliveryToggle() {
+            document.getElementById('pickup').addEventListener('change', function() {
+                if (this.checked) {
+                    document.getElementById('shippingAddressSection').style.display = 'none';
+                    updateShippingInSummary(0);
+                }
+            });
+            
+            document.getElementById('shipping').addEventListener('change', function() {
+                if (this.checked) {
+                    document.getElementById('shippingAddressSection').style.display = 'block';
+                    const cart = getCart();
+                    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                    updateShippingInSummary(subtotal > 1000 ? 0 : 120);
+                }
+            });
+        }
+
+        function setupInputFormatting() {
+            const cardNumber = document.getElementById('cardNumber');
+            const cardExpiry = document.getElementById('cardExpiry');
+            const cardCVC = document.getElementById('cardCVC');
+            
+            if (cardNumber) {
+                cardNumber.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 16) value = value.substring(0, 16);
+                    value = value.replace(/(\d{4})/g, '$1 ').trim();
+                    e.target.value = value;
+                });
+            }
+            
+            if (cardExpiry) {
+                cardExpiry.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 4) value = value.substring(0, 4);
+                    if (value.length >= 2) {
+                        value = value.substring(0, 2) + '/' + value.substring(2);
+                    }
+                    e.target.value = value;
+                });
+            }
+            
+            if (cardCVC) {
+                cardCVC.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 4) value = value.substring(0, 4);
+                    e.target.value = value;
+                });
+            }
+        }
+
+        function updateShippingInSummary(cost) {
+            const cart = getCart();
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const tax = subtotal * 0.06;
+            
+            updateSummaryTotals(subtotal, cost, tax);
+        }
+
+        function goToStep(step) {
+            // Validate current step before proceeding
+            if (step === 2 && currentStep === 1) {
+                const cart = getCart();
+                if (cart.length === 0) {
+                    alert('Please add items to your cart before proceeding.');
+                    return;
+                }
+            }
+            
+            if (step === 3 && currentStep === 2) {
+                if (!validateInfoStep()) return;
+            }
+            
+            if (step === 4 && currentStep === 3) {
+                if (!validatePaymentStep()) return;
+                completeOrder();
+            }
+            
+            // Update steps
+            document.querySelectorAll('.step').forEach(s => {
+                s.classList.remove('active', 'completed');
+            });
+            
+            document.querySelectorAll('.checkout-step').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            // Mark previous steps as completed
+            for (let i = 1; i < step; i++) {
+                document.getElementById('step' + i).classList.add('completed');
+            }
+            
+            // Set current step as active
+            document.getElementById('step' + step).classList.add('active');
+            document.getElementById('step' + step + 'Content').classList.add('active');
+            
+            // Update progress bar
+            const progress = (step / 4) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            currentStep = step;
+        }
+
+        function validateInfoStep() {
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            
+            if (!firstName || !lastName || !email || !phone) {
+                alert('Please fill in all required fields.');
+                return false;
+            }
+            
+            if (!validateEmail(email)) {
+                alert('Please enter a valid email address.');
+                return false;
+            }
+            
+            // If shipping is selected, validate shipping address
+            if (document.getElementById('shipping').checked) {
+                const address = document.getElementById('address').value.trim();
+                const city = document.getElementById('city').value.trim();
+                const state = document.getElementById('state').value;
+                const zip = document.getElementById('zip').value.trim();
+                
+                if (!address || !city || !state || !zip) {
+                    alert('Please fill in all shipping address fields.');
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        function validatePaymentStep() {
+            if (selectedPaymentMethod === 'credit') {
+                const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                const cardExpiry = document.getElementById('cardExpiry').value;
+                const cardCVC = document.getElementById('cardCVC').value;
+                const cardName = document.getElementById('cardName').value.trim();
+                
+                if (!cardNumber || cardNumber.length < 16) {
+                    alert('Please enter a valid 16-digit card number.');
+                    return false;
+                }
+                
+                if (!cardExpiry || !/^\d{2}\/\d{2}$/.test(cardExpiry)) {
+                    alert('Please enter expiration date in MM/YY format.');
+                    return false;
+                }
+                
+                if (!cardCVC || cardCVC.length < 3) {
+                    alert('Please enter a valid CVC code.');
+                    return false;
+                }
+                
+                if (!cardName) {
+                    alert('Please enter the name on the card.');
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validateInfo() {
+            if (validateInfoStep()) {
+                goToStep(3);
+            }
+        }
+
+        function validatePayment() {
+            if (validatePaymentStep()) {
+                goToStep(4);
+            }
+        }
+
+        function completeOrder() {
+            // Collect order data
+            const cart = getCart();
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = document.getElementById('shipping').checked ? (subtotal > 1000 ? 0 : 120) : 0;
+            const tax = subtotal * 0.06;
+            const total = subtotal + shipping + tax;
+            
+            // Save order data (for demo purposes)
+            orderData = {
+                orderNumber: document.getElementById('confOrderNumber').textContent,
+                date: document.getElementById('confOrderDate').textContent,
+                paymentMethod: document.getElementById('confPaymentMethod').textContent,
+                total: total.toFixed(2),
+                items: cart.length,
+                customer: {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value
+                }
+            };
+            
+            // Clear cart
+            localStorage.removeItem(CART_KEY);
+            updateCartCount();
+            
+            // Show success message
+            setTimeout(() => {
+                alert('Order completed successfully! A confirmation email has been sent.');
+            }, 500);
+        }
+    </script>
+</body>
+</html>

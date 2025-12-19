@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parts Catalog | WellBuilt Salvage</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #dc3545;
+            --secondary: #212529;
+            --accent: #fd7e14;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            color: #333;
+            background: #f8f9fa;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+        }
+        .navbar-brand span {
+            color: var(--primary);
+        }
+        
+        .product-card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: 100%;
+            background: white;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        .product-img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #e9ecef;
+            color: #6c757d;
+        }
+        .no-image i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .badge-inventory {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 0.8rem;
+            padding: 5px 10px;
+        }
+        
+        .btn-primary-custom {
+            background: var(--primary);
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background: #c82333;
+            transform: scale(1.05);
+        }
+        
+        .cart-badge {
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+        }
+        
+        .category-chip {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 50px;
+            padding: 8px 20px;
+            margin: 5px;
+            display: inline-block;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .category-chip:hover, .category-chip.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .footer {
+            background: var(--secondary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer a:hover {
+            color: white;
+        }
+        
+        .brand-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            font-weight: 600;
+        }
+        .ford-badge { background: #0046BE; color: white; }
+        .toyota-badge { background: #EB0A1E; color: white; }
+        .honda-badge { background: #000000; color: white; }
+        .bmw-badge { background: #0066B1; color: white; }
+        .chevy-badge { background: #EF3E42; color: white; }
+        .dodge-badge { background: #D0373F; color: white; }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+        }
+        
+        .filter-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .payment-icons i {
+            font-size: 1.8rem;
+            margin-right: 10px;
+            color: #adb5bd;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            margin-right: 15px;
+            transition: color 0.2s;
+        }
+        .social-icons a:hover {
+            color: var(--primary);
+        }
+        
+        .catalog-header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-tools"></i> WellBuilt<span>Salvage</span>
+            </a>
+            
+            <div class="d-flex align-items-center">
+                <!-- Cart -->
+                <div class="position-relative me-4">
+                    <a href="cart.html" class="text-white text-decoration-none">
+                        <i class="bi bi-cart3" style="font-size: 1.5rem;"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="d-none d-lg-flex">
+                    <a class="nav-link text-white mx-2" href="index.html">Home</a>
+                    <a class="nav-link text-white mx-2" href="catalog.html">Parts Catalog</a>
+                    <a class="nav-link text-white mx-2" href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Catalog Header -->
+    <section class="py-5 catalog-header text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-5 fw-bold mb-3">Parts Catalog</h1>
+                    <p class="lead mb-0">Browse our inventory of 30,000+ quality used auto parts. All parts tested and guaranteed.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <div class="input-group">
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search parts...">
+                        <button class="btn btn-primary-custom" type="button" id="searchBtn">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Filters Sidebar -->
+                <div class="col-lg-3 mb-4">
+                    <div class="filter-sidebar">
+                        <h5 class="fw-bold mb-3">Filters</h5>
+                        
+                        <!-- Category Filter -->
+                        <div class="mb-4">
+                            <h6 class="fw-semibold mb-2">Category</h6>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="catAll" checked>
+                                <label class="form-check-label" for="catAll">All Categories</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="catEngine">
+                                <label class="form-check-label" for="catEngine">Engines</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="catTransmission">
+                                <label class="form-check-label" for="catTransmission">Transmissions</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="catBody">
+                                <label class="form-check-label" for="catBody">Body Parts</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Range -->
+                        <div class="mb-4">
+                            <h6 class="fw-semibold mb-2">Price Range</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="priceMin">$0</span>
+                                <span id="priceMax">$5,000</span>
+                            </div>
+                            <input type="range" class="form-range" min="0" max="5000" value="5000" id="priceSlider">
+                        </div>
+                        
+                        <!-- Sort -->
+                        <div class="mb-3">
+                            <h6 class="fw-semibold mb-2">Sort By</h6>
+                            <select class="form-select" id="sortSelect">
+                                <option value="default">Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name">Name: A to Z</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn btn-primary-custom w-100" onclick="applyFilters()">
+                            <i class="bi bi-funnel"></i> Apply Filters
+                        </button>
+                        <button class="btn btn-outline-secondary w-100 mt-2" onclick="resetFilters()">
+                            <i class="bi bi-arrow-clockwise"></i> Reset
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <!-- Category Chips -->
+                    <div class="d-flex flex-wrap mb-4">
+                        <span class="category-chip active" onclick="filterByCategory('all')">All Parts</span>
+                        <span class="category-chip" onclick="filterByCategory('engine')">Engines</span>
+                        <span class="category-chip" onclick="filterByCategory('transmission')">Transmissions</span>
+                        <span class="category-chip" onclick="filterByCategory('body')">Body Parts</span>
+                    </div>
+                    
+                    <!-- Parts Grid -->
+                    <div class="row g-4" id="partsGrid">
+                        <!-- Parts will be loaded here by JavaScript -->
+                    </div>
+                    
+                    <!-- No Results Message -->
+                    <div id="noResults" class="text-center py-5" style="display: none;">
+                        <i class="bi bi-search display-1 text-muted mb-3"></i>
+                        <h4>No parts found</h4>
+                        <p class="text-muted">Try adjusting your filters or search term</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h4 class="fw-bold mb-3">
+                        <i class="bi bi-tools"></i> WellBuilt<span style="color: #dc3545;">Salvage</span>
+                    </h4>
+                    <p class="mb-3">Quality used auto parts and salvage solutions since 1998.</p>
+                    <div class="mb-3">
+                        <i class="bi bi-geo-alt me-2"></i> 2525 Chicago Dr SW, Wyoming, MI 49519<br>
+                        <i class="bi bi-envelope me-2"></i> sales@wellbuiltmfg.com<br>
+                        <i class="bi bi-envelope me-2"></i> mschmitt@wellbuiltmfg.com
+                    </div>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Business Hours</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">Monday - Friday: 8:00 AM - 6:00 PM</li>
+                        <li class="mb-2">Saturday: 9:00 AM - 2:00 PM</li>
+                        <li class="mb-2">Sunday: Closed</li>
+                    </ul>
+                    <div class="mt-4">
+                        <h6>Secure Payment Methods</h6>
+                        <div class="payment-icons mt-2">
+                            <i class="bi bi-credit-card-2-front" title="Credit Cards"></i>
+                            <i class="bi bi-paypal" title="PayPal"></i>
+                            <i class="bi bi-shield-check" title="Secure Checkout"></i>
+                            <i class="bi bi-cash-coin" title="Cash"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h5 class="mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html">Home</a></li>
+                        <li class="mb-2"><a href="catalog.html">Parts Catalog</a></li>
+                        <li class="mb-2"><a href="cart.html">Shopping Cart</a></li>
+                        <li class="mb-2"><a href="checkout.html">Checkout</a></li>
+                        <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+                        <li class="mb-2"><a href="#">Warranty Information</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="text-white-50">
+            <div class="text-center text-white-50 small">
+                © 2024 WellBuilt Salvage. All rights reserved. | Wyoming, MI
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Embedded JavaScript -->
+    <script>
+        // Cart data
+        const CART_KEY = 'wellbuilt_cart';
+        
+        // All 30 parts with your local image paths
+        const allParts = [
+            // Engines (1-10)
+            { id: 1, name: "Ford F-150 3.5L EcoBoost Engine", price: 2850, category: "engine", brand: "ford", image: "images/3.5%20L%20ecoboost%20engine.jpg" },
+            { id: 2, name: "Toyota Camry 2.5L Engine", price: 1650, category: "engine", brand: "toyota", image: "images/camry%202.5L%20engine.jpg" },
+            { id: 3, name: "Honda Civic 2.0L Turbo Engine", price: 1850, category: "engine", brand: "honda", image: "images/civic%202.0%20turbo%20engine.jpg" },
+            { id: 4, name: "Chevrolet Silverado 5.3L V8", price: 2450, category: "engine", brand: "chevy", image: "images/chevy%205.3L%20Engine.jpg" },
+            { id: 5, name: "Dodge Ram 5.7L Hemi Engine", price: 2950, category: "engine", brand: "dodge", image: "images/Ram%20Hemi%205.7%20Engine.jpg" },
+            { id: 6, name: "BMW 330i 2.0L Turbo Engine", price: 3250, category: "engine", brand: "bmw", image: "images/330i%202.0l%20Engine.jpg" },
+            { id: 7, name: "Ford Mustang 5.0L Coyote Engine", price: 4850, category: "engine", brand: "ford", image: "images/mustang.jpg" },
+            { id: 8, name: "Toyota Tacoma 3.5L V6 Engine", price: 2750, category: "engine", brand: "toyota", image: null }, // No Image
+            { id: 9, name: "Honda Accord 1.5L Turbo Engine", price: 1950, category: "engine", brand: "honda", image: "images/accord%201.5%20L%20engine.jpg" },
+            { id: 10, name: "BMW X5 3.0L I6 Engine", price: 3850, category: "engine", brand: "bmw", image: "images/bmw%20x5%20hood.jpg" },
+            
+            // Transmissions (11-18)
+            { id: 11, name: "Ford F-150 10-Speed Transmission", price: 1850, category: "transmission", brand: "ford", image: "images/f150%20transmission.jpg" },
+            { id: 12, name: "Toyota Camry 8-Speed Transmission", price: 1450, category: "transmission", brand: "toyota", image: "images/camry%208spd.png" },
+            { id: 13, name: "Honda Civic CVT Transmission", price: 1250, category: "transmission", brand: "honda", image: "images/civic%20CVT.jpg" },
+            { id: 14, name: "Chevrolet Silverado 8-Speed Transmission", price: 1650, category: "transmission", brand: "chevy", image: "images/silverado%20transmission.jpg" },
+            { id: 15, name: "BMW 330i 8-Speed ZF Transmission", price: 2250, category: "transmission", brand: "bmw", image: "images/bmw%20transmission.jpg" },
+            { id: 16, name: "Dodge Ram 8-Speed Transmission", price: 1950, category: "transmission", brand: "dodge", image: "images/ram%20transmission.jpg" },
+            { id: 17, name: "Toyota Tacoma 6-Speed Auto Transmission", price: 1650, category: "transmission", brand: "toyota", image: "images/tacoma%20tr.jpeg" },
+            { id: 18, name: "Ford Mustang 6-Speed Manual Transmission", price: 2450, category: "transmission", brand: "ford", image: null }, // No Image
+            
+            // Body Parts (19-30)
+            { id: 19, name: "Ford F-150 Front Bumper", price: 450, category: "body", brand: "ford", image: "images/f150%20bumper.jpeg" },
+            { id: 20, name: "Toyota Camry Front Fender", price: 285, category: "body", brand: "toyota", image: null }, // No Image
+            { id: 21, name: "Honda Civic Rear Bumper", price: 325, category: "body", brand: "honda", image: "images/civic%20bumpr.jpg" },
+            { id: 22, name: "BMW X5 Hood", price: 650, category: "body", brand: "bmw", image: null }, // No Image
+            { id: 23, name: "Chevrolet Silverado Door", price: 375, category: "body", brand: "chevy", image: "images/silverardo%20door.jpg" },
+            { id: 24, name: "Dodge Charger Quarter Panel", price: 550, category: "body", brand: "dodge", image: "images/charger%20quarter.jpg" },
+            { id: 25, name: "Toyota RAV4 Liftgate", price: 425, category: "body", brand: "toyota", image: "images/toyota%20rav4%20liftgate.jpg" },
+            { id: 26, name: "Ford Escape Front Door", price: 295, category: "body", brand: "ford", image: "images/ford%20escape%20front%20door.jpeg" },
+            { id: 27, name: "Honda CR-V Rear Door", price: 275, category: "body", brand: "honda", image: "images/crv%20left%20door.jpg" },
+            { id: 28, name: "BMW 3 Series Trunk Lid", price: 485, category: "body", brand: "bmw", image: "images/bmw%203%20series%20trunklid.jpg" },
+            { id: 29, name: "Chevrolet Tahoe Front Bumper", price: 525, category: "body", brand: "chevy", image: "images/Chevrolet%20Tahoe%20Front%20Bumper%20%20.webp" },
+            { id: 30, name: "Dodge Durango Fender", price: 325, category: "body", brand: "dodge", image: "images/30.%20Dodge%20Durango%20Fender%20-%20$325.jpg" }
+        ];
+        
+        // State variables
+        let currentCategory = 'all';
+        let currentSort = 'default';
+        let currentMaxPrice = 5000;
+        let currentSearch = '';
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            renderParts();
+            
+            // Event listeners
+            document.getElementById('searchBtn').addEventListener('click', performSearch);
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') performSearch();
+            });
+            
+            // Price slider update
+            const priceSlider = document.getElementById('priceSlider');
+            const priceMax = document.getElementById('priceMax');
+            priceSlider.addEventListener('input', function() {
+                currentMaxPrice = parseInt(this.value);
+                priceMax.textContent = '$' + currentMaxPrice.toLocaleString();
+            });
+            
+            // Sort select
+            document.getElementById('sortSelect').addEventListener('change', function() {
+                currentSort = this.value;
+                renderParts();
+            });
+        });
+
+        function renderParts() {
+            const grid = document.getElementById('partsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            // Filter parts
+            let filteredParts = allParts.filter(part => {
+                // Category filter
+                if (currentCategory !== 'all' && part.category !== currentCategory) return false;
+                
+                // Price filter
+                if (part.price > currentMaxPrice) return false;
+                
+                // Search filter
+                if (currentSearch && !part.name.toLowerCase().includes(currentSearch.toLowerCase())) return false;
+                
+                return true;
+            });
+            
+            // Sort parts
+            filteredParts.sort((a, b) => {
+                switch(currentSort) {
+                    case 'price-low': return a.price - b.price;
+                    case 'price-high': return b.price - a.price;
+                    case 'name': return a.name.localeCompare(b.name);
+                    default: return a.id - b.id; // Default order
+                }
+            });
+            
+            // Display results
+            if (filteredParts.length === 0) {
+                grid.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                grid.style.display = 'flex';
+                noResults.style.display = 'none';
+                
+                grid.innerHTML = '';
+                filteredParts.forEach(part => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6 col-lg-4';
+                    col.innerHTML = `
+                        <div class="card product-card h-100">
+                            <div class="position-relative">
+                                <div class="product-img">
+                                    ${part.image ? 
+                                        `<img src="${part.image}" alt="${part.name}" class="w-100 h-100" style="object-fit: cover;">` :
+                                        `<div class="no-image">
+                                            <i class="bi bi-image"></i>
+                                            <small>Image Not Available</small>
+                                        </div>`
+                                    }
+                                </div>
+                                <span class="badge bg-success badge-inventory">In Stock</span>
+                                <span class="${part.brand}-badge brand-badge">${part.brand.toUpperCase()}</span>
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">${part.name}</h5>
+                                <p class="text-muted small mb-2">${part.category.charAt(0).toUpperCase() + part.category.slice(1)}</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <div>
+                                        <h4 class="text-danger mb-0">$${part.price.toLocaleString()}</h4>
+                                    </div>
+                                    <button class="btn btn-primary-custom" onclick="addToCart(${part.id}, '${part.name.replace(/'/g, "\\'")}', ${part.price}, '${part.image || ''}')">
+                                        <i class="bi bi-cart-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    grid.appendChild(col);
+                });
+            }
+        }
+
+        function filterByCategory(category) {
+            // Update active chip
+            document.querySelectorAll('.category-chip').forEach(chip => chip.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update checkboxes
+            document.getElementById('catAll').checked = category === 'all';
+            document.getElementById('catEngine').checked = category === 'engine';
+            document.getElementById('catTransmission').checked = category === 'transmission';
+            document.getElementById('catBody').checked = category === 'body';
+            
+            currentCategory = category;
+            renderParts();
+        }
+
+        function applyFilters() {
+            // Get selected categories
+            const categories = [];
+            if (document.getElementById('catEngine').checked) categories.push('engine');
+            if (document.getElementById('catTransmission').checked) categories.push('transmission');
+            if (document.getElementById('catBody').checked) categories.push('body');
+            
+            // If all categories or none selected, show all
+            if (categories.length === 3 || categories.length === 0) {
+                currentCategory = 'all';
+            } else {
+                // For now, just use first selected category
+                // In a more advanced version, you'd handle multiple categories
+                currentCategory = categories[0];
+            }
+            
+            // Update active chip
+            document.querySelectorAll('.category-chip').forEach(chip => {
+                chip.classList.remove('active');
+                if (chip.textContent.includes(currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1))) {
+                    chip.classList.add('active');
+                }
+                if (currentCategory === 'all' && chip.textContent.includes('All Parts')) {
+                    chip.classList.add('active');
+                }
+            });
+            
+            renderParts();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            currentMaxPrice = 5000;
+            currentSort = 'default';
+            currentSearch = '';
+            
+            // Reset UI
+            document.querySelectorAll('.category-chip').forEach(chip => chip.classList.remove('active'));
+            document.querySelector('.category-chip').classList.add('active');
+            
+            document.getElementById('catAll').checked = true;
+            document.getElementById('catEngine').checked = false;
+            document.getElementById('catTransmission').checked = false;
+            document.getElementById('catBody').checked = false;
+            
+            document.getElementById('priceSlider').value = 5000;
+            document.getElementById('priceMax').textContent = '$5,000';
+            document.getElementById('sortSelect').value = 'default';
+            document.getElementById('searchInput').value = '';
+            
+            renderParts();
+        }
+
+        function performSearch() {
+            currentSearch = document.getElementById('searchInput').value.trim();
+            renderParts();
+        }
+
+        // Cart functions
+        function getCart() {
+            const cartJson = localStorage.getItem(CART_KEY);
+            return cartJson ? JSON.parse(cartJson) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            updateCartCount();
+        }
+
+        function addToCart(id, name, price, image) {
+            const cart = getCart();
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ 
+                    id: id, 
+                    name: name, 
+                    price: price, 
+                    image: image,
+                    quantity: 1 
+                });
+            }
+            
+            saveCart(cart);
+            showNotification(`${name} added to cart`);
+        }
+
+        function updateCartCount() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        function showNotification(message) {
+            // Create toast notification
+            const toast = document.createElement('div');
+            toast.className = 'position-fixed bottom-0 end-0 m-3';
+            toast.style.zIndex = '1060';
+            toast.innerHTML = `
+                <div class="toast show" role="alert">
+                    <div class="toast-header bg-success text-white">
+                        <i class="bi bi-check-circle me-2"></i>
+                        <strong class="me-auto">Success</strong>
+                        <button type="button" class="btn-close btn-close-white" onclick="this.parentElement.parentElement.remove()"></button>
+                    </div>
+                    <div class="toast-body">
+                        ${message}
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.remove();
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
